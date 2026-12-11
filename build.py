@@ -163,16 +163,55 @@ def main():
               "thumb": t["item"].get("thumb")} for t in trending.get("coins", [])[:10]]
     alerts = sorted([c for c in movers if abs(c["change24h"]) >= 10],
                     key=lambda c: abs(c["change24h"]), reverse=True)
+    # DEX trending pools on Solana via CoinGecko Onchain API (Analyst plan)
+    dex_pools = []
+    try:
+        pools = get("/onchain/networks/solana/trending_pools?include=base_token,dex")
+        inc = {(i["type"], i["id"]): i.get("attributes", {}) for i in pools.get("included", [])}
+        for p in pools.get("data", [])[:10]:
+            a = p.get("attributes", {}); rel = p.get("relationships", {})
+            bt = inc.get(("token", (rel.get("base_token", {}).get("data") or {}).get("id")), {})
+            dx = inc.get(("dex", (rel.get("dex", {}).get("data") or {}).get("id")), {})
+            ch = a.get("price_change_percentage") or {}
+            vol = a.get("volume_usd") or {}
+            dex_pools.append({
+                "name": a.get("name"), "dex": dx.get("name"),
+                "price": float(a["base_token_price_usd"]) if a.get("base_token_price_usd") else None,
+                "change24h": float(ch["h24"]) if ch.get("h24") is not None else None,
+                "change1h": float(ch["h1"]) if ch.get("h1") is not None else None,
+                "volume24h": float(vol["h24"]) if vol.get("h24") else None,
+                "liquidity": float(a["reserve_in_usd"]) if a.get("reserve_in_usd") else None,
+                "symbol": bt.get("symbol"), "image": bt.get("image_url"),
+            })
+    except Exception as e:
+        print("onchain trending pools unavailable:", type(e).__name__)
     data = {
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "source": "CoinGecko Analyst API (pro-api.coingecko.com)",
         "sol": sol_obj, "global": glob_obj,
         "ecosystemTop": [c for c in coins if c["symbol"] not in STABLES][:12],
         "gainers": movers[:8], "losers": movers[-8:][::-1],
-        "alerts": alerts[:10],
+        "alerts": alerts[:10], "dexPools": dex_pools,
+        "allCoins": [c for c in coins if c["symbol"] not in STABLES],
         "trending": trend, "breadth": breadth,
         "ai_brief": ai_brief(sol_obj, glob_obj, coins, movers, breadth, trend, sol_7d_pct),
     }
+    # Brief archive: one entry per UTC day, keep last 30 (history.json)
+    hist_path = os.path.join(ROOT, "history.json")
+    hist = []
+    if os.path.exists(hist_path):
+        try: hist = json.load(open(hist_path))
+        except Exception: hist = []
+    day = data["generatedAt"][:10]
+    hist = [h for h in hist if h.get("date") != day]
+    hist.append({"date": day, "solPrice": sol_obj["price"],
+                 "solChange24h": sol_obj["change24h"],
+                 "sentiment": data["ai_brief"]["sentimentScore"],
+                 "moodZh": data["ai_brief"]["moodZh"],
+                 "headlineZh": data["ai_brief"]["headlineZh"]})
+    hist = sorted(hist, key=lambda h: h["date"])[-30:]
+    with open(hist_path, "w") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(f"data.json written: SOL ${sol_obj['price']} ({sol_obj['change24h']:+.2f}%, 7d {sol_7d_pct:+.2f}%), "

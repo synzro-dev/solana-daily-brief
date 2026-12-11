@@ -48,3 +48,11 @@ Built by [@synzro-dev](https://superteam.fun/earn/t/synzro-dev) for Long Tail.
 - **Mover alerts**: ecosystem tokens moving ±10% in 24h highlighted (`alerts`).
 - **Visuals**: light glassmorphism, gradient glows, SOL 7-day sparkline (`/coins/solana/market_chart`), per-token 7d sparklines (`sparkline=true`), breadth donut, count-up numbers, entrance animations.
 - **Share card**: one-click canvas-rendered PNG (SOL price, sentiment, top movers, date).
+
+## v3 highlights
+- **DEX Trending Pools** via CoinGecko Onchain API (`/onchain/networks/solana/trending_pools`): live Solana DEX pools with liquidity, volume, 1h/24h change.
+- **Ecosystem heatmap** (market-cap sized, 24h color), **token search + sorting** (mcap/gainers/losers/volume) and a **watchlist** (localStorage stars).
+- **Share to X / Telegram** with a pre-written brief, plus the PNG share card.
+- **Brief archive** (`history.json`, one entry per day, last 30) and **dark/light toggle** (light by default).
+- **PWA**: installable via `manifest.json` + `sw.js` offline cache.
+- Every figure cites its CoinGecko endpoint in the footer.

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solana Daily Brief — AI Ecosystem Market Dashboard</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f4f5f1">
 <meta name="description" content="AI-written daily Solana ecosystem briefing powered by CoinGecko API: sentiment score, SOL trend, top tokens, movers and alerts.">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -75,12 +76,41 @@ h2::before{content:"";width:9px;height:22px;border-radius:5px;background:linear-
 .chip img{width:20px;height:20px;border-radius:50%}
 section.card{margin-bottom:16px}
 .sharebar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{border:1px solid #d5deee;border-radius:99px;padding:9px 16px;font-size:14px;background:#fff;color:#16233f;outline:none}
+.toolbar input:focus{border-color:#9945ff;box-shadow:0 0 0 3px rgba(153,69,255,.15)}
+.star{cursor:pointer;font-size:19px;color:#c8d2e4;background:none;border:none;padding:2px;transition:.2s}
+.star.on{color:#f5a623;transform:scale(1.2)}
+.heat{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:74px;gap:7px}
+@media(max-width:700px){.heat{grid-template-columns:repeat(3,1fr)}}
+.cell{border-radius:14px;padding:10px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:transform .2s;cursor:default}
+.cell:hover{transform:scale(1.035);z-index:2}
+.cell b{font-size:16px}.cell span{font-size:13px;opacity:.92}
+.cell.big{grid-column:span 2;grid-row:span 2}.cell.big b{font-size:24px}.cell.wide{grid-column:span 2}
+.pool{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #e8edf5}
+.pool:last-child{border-bottom:none}
+.pool img{width:32px;height:32px;border-radius:50%;background:#eef2f8}
+.pool .nm2{font-weight:800}.pool .sub{color:#7a879e;font-size:12.5px}
+.pool .r{margin-left:auto;text-align:right}
+.dexbadge{background:linear-gradient(120deg,#eafff3,#efe7ff);border:1px solid #d9f2e4;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:750;color:#0a7a42}
+.iconbtn{border:1px solid #d5deee;background:rgba(255,255,255,.85);border-radius:99px;padding:8px 15px;font-weight:750;cursor:pointer;font-size:13.5px;color:#40506e}
+body.dark{background:#101827;color:#e8eef8}
+body.dark .card,body.dark .tok{background:rgba(24,36,58,.78);border-color:rgba(255,255,255,.12);color:#e8eef8}
+body.dark .tag,body.dark .nm,body.dark .label,body.dark footer{color:#93a5c4}
+body.dark .row,body.dark .pool{border-color:#26334d}
+body.dark .toolbar input,body.dark .toolbar select,body.dark .iconbtn{background:#18243a;color:#e8eef8;border-color:#33456a}
+body.dark .brief .risk{background:rgba(90,40,38,.5);color:#f3c6c2}
+body.dark .brief .mover{background:rgba(90,72,20,.45)}
+.hist{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.hist .h{min-width:170px;background:linear-gradient(140deg,#eef6ff,#f3ecff);border:1px solid #e2e9fb;border-radius:16px;padding:13px}
+body.dark .hist .h{background:#18243a;border-color:#33456a}
 footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-height:1.7}
 </style></head><body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
 <div class="wrap">
 <header><div><h1>Solana Daily Brief</h1><p class="tag">AI-written daily briefing — which Solana narratives are winning today, in one page.</p></div>
-<span class="badge" id="badge"><i></i>Live data · CoinGecko API</span></header>
+<span style="display:flex;gap:10px;align-items:center"><button class="iconbtn" id="themeBtn">🌙 Dark</button><span class="badge" id="badge"><i></i>Live data · CoinGecko API</span></span></header>
 
 <section class="hero">
 <div class="card d1"><div class="label">SOL / USD · 7-day trend</div>
@@ -110,7 +140,16 @@ footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-heigh
 
 <section class="card d4"><h2>Trending Coins · 全网热搜</h2><div class="chips" id="trending"></div></section>
 
-<section class="card d5"><h2>Solana Ecosystem — Top Tokens · 生态龙头</h2><div class="tokens" id="eco"></div></section>
+<section class="card d4"><h2>Ecosystem Heatmap · 生态热力图</h2><div class="heat" id="heat"></div>
+<div class="nm" style="margin-top:10px">Tile size ∝ market cap · color = 24h change (green up / red down)</div></section>
+
+<section class="card d5"><h2>🔥 DEX Trending Pools · 链上热门池 <span class="dexbadge">CoinGecko Onchain API</span></h2><div id="pools"></div></section>
+
+<section class="card d5"><h2>Solana Ecosystem — Top Tokens · 生态龙头</h2>
+<div class="toolbar"><input id="q" type="search" placeholder="🔍 Search token / 搜索代币…">
+<select id="sort"><option value="mcap">Sort: Market Cap</option><option value="gainers">24h Gainers</option><option value="losers">24h Losers</option><option value="volume">Volume</option><option value="watch">★ Watchlist first</option></select>
+<span class="nm" id="watchInfo"></span></div>
+<div class="tokens" id="eco"></div></section>
 
 <section class="cols">
 <div class="card d5"><h2>Top Gainers (24h)</h2><div id="gainers"></div></div>
@@ -119,7 +158,10 @@ footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-heigh
 
 <section class="card d6 sharebar"><div><h2 style="margin-bottom:5px">Share Today's Brief · 分享今日简报</h2>
 <div class="nm">One click renders a PNG card with SOL price, sentiment and top mover.</div></div>
-<button class="sharebtn" id="share">⬇ Generate Share Card</button></section>
+<span style="display:flex;gap:10px;flex-wrap:wrap"><button class="sharebtn" id="share">⬇ Generate Share Card</button>
+<button class="iconbtn" id="shareX">𝕏 Share on X</button><button class="iconbtn" id="shareTg">✈ Telegram</button></span></section>
+
+<section class="card d6"><h2>Brief Archive · 历史简报</h2><div class="hist" id="hist"><span class="nm">Loading…</span></div></section>
 
 <footer id="foot">Powered by CoinGecko API · Built for the Long Tail hackathon (CoinGecko × Superteam)</footer>
 </div>
@@ -173,15 +215,58 @@ fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
  $('donut').innerHTML=`<circle cx="43" cy="43" r="34" fill="none" stroke="#f3c6c2" stroke-width="13"/><circle cx="43" cy="43" r="34" fill="none" stroke="#14c38e" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*up/tot} ${C}" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="17" font-weight="800" fill="#16233f">${Math.round(up/tot*100)}%</text>`;
  $('breadth').innerHTML=`<span class="up">${up} up</span> · <span class="down">${down} down</span>`;
  $('trending').innerHTML=d.trending.map(t=>`<span class="chip"><img src="${t.thumb}" alt="">${t.symbol} <span class="nm">#${t.rank??'—'}</span></span>`).join('');
- $('eco').innerHTML=d.ecosystemTop.map((c,i)=>{const col=(c.change7d??0)>=0?'#0a9d58':'#d93025';
-  return `<div class="tok" style="animation-delay:${i*0.06}s"><div class="head"><img src="${c.image}" alt=""><div><div class="sym">${c.symbol}</div><div class="nm">${c.name}${c.rank?' · #'+c.rank:''}</div></div></div>
-  <div class="price">${fmt$(c.price)}</div><div>${pct(c.change24h)} 24h · ${pct(c.change7d)} 7d</div>
-  <svg class="spark" viewBox="0 0 260 44" preserveAspectRatio="none">${sparkSVG(c.sparkline7d,260,44,col)}</svg>
-  <div class="nm">MCap ${fmt$(c.marketCap)} · Vol ${fmt$(c.volume24h)}</div></div>`}).join('');
+ renderEco(); renderHeat(); renderPools();
  const rows=a=>a.map(c=>`<div class="row"><span class="l"><img src="${c.image}" alt=""><b>${c.symbol}</b></span><span>${fmt$(c.price)} · ${pct(c.change24h)}</span></div>`).join('');
  $('gainers').innerHTML=rows(d.gainers);$('losers').innerHTML=rows(d.losers);
- $('foot').innerHTML=`Data generated ${new Date(d.generatedAt).toLocaleString()} · Source: ${d.source}<br>Built for the Long Tail hackathon (CoinGecko × Superteam) · AI brief auto-generated from market data, not financial advice`;
+ $('foot').innerHTML=`Data generated ${new Date(d.generatedAt).toLocaleString()} · Source: ${d.source}<br>Built for the Long Tail hackathon (CoinGecko × Superteam) · AI brief auto-generated from market data, not financial advice<br>Sources: CoinGecko /simple/price · /coins/markets (solana-ecosystem) · /search/trending · /global · /onchain/networks/solana/trending_pools`;
 }).catch(e=>{$('badge').textContent='data.json missing — run python3 build.py';$('badge').style.background='#fdecea';$('badge').style.color='#b3261e'});
+
+
+let watch=new Set(JSON.parse(localStorage.getItem('sdb-watch')||'[]'));
+function saveWatch(){localStorage.setItem('sdb-watch',JSON.stringify([...watch]));
+ $('watchInfo').textContent=watch.size?('★ '+watch.size+' in watchlist'):'☆ star a token to build your watchlist';}
+function renderEco(){
+ if(!DATA)return;
+ const q=($('q').value||'').toLowerCase(),sort=$('sort').value;
+ let list=(DATA.allCoins||DATA.ecosystemTop).filter(c=>!q||c.symbol.toLowerCase().includes(q)||c.name.toLowerCase().includes(q));
+ const key={mcap:c=>-(c.marketCap||0),gainers:c=>-(c.change24h??-999),losers:c=>(c.change24h??999),volume:c=>-(c.volume24h||0),watch:c=>(watch.has(c.id)?0:1)*1e18-(c.marketCap||0)}[sort];
+ list=[...list].sort((a,b)=>key(a)-key(b)).slice(0,12);
+ $('eco').innerHTML=list.length?list.map((c,i)=>{const col=(c.change7d??0)>=0?'#0a9d58':'#d93025';
+  return `<div class="tok" style="animation-delay:${i*0.05}s"><div class="head"><img src="${c.image}" alt=""><div><div class="sym">${c.symbol}</div><div class="nm">${c.name}${c.rank?' · #'+c.rank:''}</div></div><button class="star ${watch.has(c.id)?'on':''}" data-id="${c.id}" title="Watchlist" style="margin-left:auto">★</button></div>
+  <div class="price">${fmt$(c.price)}</div><div>${pct(c.change24h)} 24h · ${pct(c.change7d)} 7d</div>
+  <svg class="spark" viewBox="0 0 260 44" preserveAspectRatio="none">${sparkSVG(c.sparkline7d,260,44,col)}</svg>
+  <div class="nm">MCap ${fmt$(c.marketCap)} · Vol ${fmt$(c.volume24h)}</div></div>`}).join('')
+  :'<div class="noalert">No token matches your search.</div>';
+ document.querySelectorAll('.star').forEach(s=>s.onclick=()=>{const id=s.dataset.id;
+  watch.has(id)?watch.delete(id):watch.add(id);saveWatch();renderEco();});
+ saveWatch();}
+$('q').addEventListener('input',renderEco);
+$('sort').addEventListener('change',renderEco);
+function heatColor(v){if(v==null)return'#8a96ab';const t=Math.max(-1,Math.min(1,v/12));
+ return t>=0?`linear-gradient(135deg,#0a7a42,rgba(20,195,142,${.55+.45*t}))`:`linear-gradient(135deg,#a11f18,rgba(229,83,75,${.55-.45*t}))`;}
+function renderHeat(){
+ const list=(DATA.allCoins||[]).slice(0,18);
+ $('heat').innerHTML=list.map((c,i)=>`<div class="cell ${i<2?'big':i<6?'wide':''}" style="background:${heatColor(c.change24h)}" title="${c.name} · MCap ${fmt$(c.marketCap)}"><b>${c.symbol}</b><span>${c.change24h>=0?'+':''}${(c.change24h??0).toFixed(2)}% · ${fmt$(c.price)}</span></div>`).join('');}
+function renderPools(){
+ const ps=DATA.dexPools||[];
+ $('pools').innerHTML=ps.length?ps.map(p=>`<div class="pool">${p.image?`<img src="${p.image}" alt="" onerror="this.style.display='none'">`:''}
+  <div><span class="nm2">${p.name||p.symbol||'—'}</span> <span class="dexbadge">${p.dex||'DEX'}</span>
+  <div class="sub">Liquidity ${fmt$(p.liquidity)} · Vol 24h ${fmt$(p.volume24h)}</div></div>
+  <div class="r"><div class="nm2">${fmt$(p.price)}</div><div>${pct(p.change1h)} 1h · ${pct(p.change24h)} 24h</div></div></div>`).join('')
+  :'<div class="noalert">Onchain pool data unavailable in this build.</div>';}
+fetch('history.json').then(r=>r.json()).then(hist=>{
+ $('hist').innerHTML=[...hist].reverse().map(x=>`<div class="h"><div class="nm">${x.date}</div>
+ <div style="font-size:21px;font-weight:850;margin:4px 0">SOL $${(+x.solPrice).toFixed(2)}</div>
+ <div>${pct(x.solChange24h)} 24h</div><div class="nm" style="margin-top:5px">情绪 ${x.sentiment}/100 · ${x.moodZh}</div></div>`).join('')
+ ||'<span class="nm">Archive builds up daily.</span>';}).catch(()=>{$('hist').innerHTML='<span class="nm">Archive builds up daily.</span>'});
+function shareText(){const b=DATA.ai_brief;return `Solana Daily Brief: SOL $${DATA.sol.price.toFixed(2)} (${DATA.sol.change24h>=0?'+':''}${DATA.sol.change24h.toFixed(2)}% 24h), AI sentiment ${b.sentimentScore}/100 (${b.moodEn}). Ecosystem ${DATA.breadth.up} up / ${DATA.breadth.down} down. Data: CoinGecko API.`;}
+$('shareX').onclick=()=>{if(DATA)window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(location.href),'_blank')};
+$('shareTg').onclick=()=>{if(DATA)window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(shareText()),'_blank')};
+const themeBtn=$('themeBtn');
+function setTheme(dark){document.body.classList.toggle('dark',dark);themeBtn.textContent=dark?'☀️ Light':'🌙 Dark';localStorage.setItem('sdb-theme',dark?'dark':'light');}
+themeBtn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
+setTheme(localStorage.getItem('sdb-theme')==='dark');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 $('share').onclick=()=>{
  if(!DATA)return;const d=DATA,b=d.ai_brief,c=$('shareCanvas'),x=c.getContext('2d');
