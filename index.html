@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Daily Brief — Ecosystem Market Dashboard</title>
+<meta name="description" content="Daily Solana ecosystem briefing powered by CoinGecko API: SOL price, top ecosystem tokens, trending coins, gainers and losers.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f1;color:#16233f}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+h1{font-size:32px}.tag{color:#5a6a86;margin-top:6px}
+.badge{background:#e6f7ee;color:#0a7a42;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(22,35,63,.07)}
+.label{font-size:13px;color:#7a879e;text-transform:uppercase;letter-spacing:.06em}
+.value{font-size:32px;font-weight:800;margin:6px 0 2px}
+.up{color:#0a9d58}.down{color:#d93025}h2{font-size:20px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid #eef1f6;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.coin{display:flex;align-items:center;gap:10px}.coin img{width:26px;height:26px;border-radius:50%}
+.sym{font-weight:700}.nm{color:#7a879e;font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef1f6}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;background:#f0f5ff;border-radius:99px;padding:7px 14px;font-weight:600}
+.chip img{width:20px;height:20px;border-radius:50%}
+footer{color:#8a96ab;font-size:13px;margin-top:22px;text-align:center}
+</style></head><body><div class="wrap">
+<header><div><h1>Solana Daily Brief</h1><p class="tag">Which Solana narratives are winning today — in one page.</p></div>
+<span class="badge" id="badge">Live data · CoinGecko API</span></header>
+<section class="grid">
+<div class="card"><div class="label">SOL Price</div><div class="value" id="sol">—</div><div id="solc">—</div></div>
+<div class="card"><div class="label">Total Crypto Market Cap</div><div class="value" id="mcap">—</div><div id="mcapc">—</div></div>
+<div class="card"><div class="label">BTC Dominance</div><div class="value" id="btcd">—</div><div class="nm">share of total market cap</div></div>
+<div class="card"><div class="label">Ecosystem Breadth</div><div class="value" id="breadth">—</div><div class="nm">advancers vs decliners (top 50)</div></div>
+</section>
+<section class="card" style="margin-bottom:16px"><h2>Trending Coins</h2><div class="chips" id="trending"></div></section>
+<section class="card" style="margin-bottom:16px"><h2>Solana Ecosystem — Top Tokens by Market Cap</h2>
+<table><thead><tr><th>Token</th><th>Price</th><th>24h %</th><th>Market Cap</th><th>Volume 24h</th></tr></thead><tbody id="eco"></tbody></table></section>
+<section class="cols">
+<div class="card"><h2>Top Gainers (24h)</h2><div id="gainers"></div></div>
+<div class="card"><h2>Top Losers (24h)</h2><div id="losers"></div></div>
+</section>
+<footer id="foot">Powered by CoinGecko API · Built for the Long Tail hackathon (CoinGecko × Superteam)</footer>
+</div><script>
+const fmt$=v=>v==null?'—':'$'+(v>=1e12?(v/1e12).toFixed(2)+'T':v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v.toLocaleString(undefined,{maximumFractionDigits:2}));
+const pct=v=>v==null?'—':`<span class="${v>=0?'up':'down'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2)}%</span>`;
+fetch('data.json').then(r=>r.json()).then(d=>{
+ sol.textContent=fmt$(d.sol.price); solc.innerHTML=pct(d.sol.change24h)+' (24h)';
+ mcap.textContent=fmt$(d.global.totalMarketCap); mcapc.innerHTML=pct(d.global.mcapChange24h)+' (24h)';
+ btcd.textContent=d.global.btcDominance.toFixed(1)+'%';
+ breadth.innerHTML=`<span class="up">${d.breadth.up} up</span> · <span class="down">${d.breadth.down} down</span>`;
+ trending.innerHTML=d.trending.map(t=>`<span class="chip"><img src="${t.thumb}" alt="">${t.symbol} <span class="nm">#${t.rank??'—'}</span></span>`).join('');
+ eco.innerHTML=d.ecosystemTop.map(c=>`<tr><td><div class="coin"><img src="${c.image}" alt=""><span class="sym">${c.symbol}</span><span class="nm">${c.name}</span></div></td><td>${fmt$(c.price)}</td><td>${pct(c.change24h)}</td><td>${fmt$(c.marketCap)}</td><td>${fmt$(c.volume24h)}</td></tr>`).join('');
+ const rows=a=>a.map(c=>`<div class="row"><span class="sym">${c.symbol}</span><span>${fmt$(c.price)} · ${pct(c.change24h)}</span></div>`).join('');
+ gainers.innerHTML=rows(d.gainers); losers.innerHTML=rows(d.losers);
+ foot.textContent=`Data generated ${new Date(d.generatedAt).toLocaleString()} · Source: ${d.source} · Built for the Long Tail hackathon (CoinGecko × Superteam)`;
+}).catch(e=>{badge.textContent='data.json missing — run python3 build.py';badge.style.background='#fdecea';badge.style.color='#b3261e'});
+</script></body></html>

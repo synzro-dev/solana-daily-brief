@@ -1,0 +1,493 @@
+{
+ "generatedAt": "2026-12-11T16:16:58.308460+00:00",
+ "source": "CoinGecko Analyst API (pro-api.coingecko.com)",
+ "sol": {
+  "price": 57.05,
+  "change24h": -3.668301412520832,
+  "marketCap": 33910103118.90674
+ },
+ "global": {
+  "totalMarketCap": 1733012873381.718,
+  "btcDominance": 54.13209937671366,
+  "mcapChange24h": -3.888869776142191
+ },
+ "ecosystemTop": [
+  {
+   "id": "tether",
+   "symbol": "USDT",
+   "name": "Tether",
+   "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
+   "price": 0.999575,
+   "change24h": 0.00355,
+   "marketCap": 171818841990,
+   "volume24h": 41580846991,
+   "rank": 3
+  },
+  {
+   "id": "usd-coin",
+   "symbol": "USDC",
+   "name": "USDC",
+   "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+   "price": 0.999735,
+   "change24h": 0.00304,
+   "marketCap": 69702264470,
+   "volume24h": 12124957393,
+   "rank": 4
+  },
+  {
+   "id": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
+   "price": 57.06,
+   "change24h": -3.6683,
+   "marketCap": 33907309403,
+   "volume24h": 2549041808,
+   "rank": 7
+  },
+  {
+   "id": "usds",
+   "symbol": "USDS",
+   "name": "USDS",
+   "image": "https://coin-images.coingecko.com/coins/images/39926/large/usds.webp?1726666683",
+   "price": 0.999993,
+   "change24h": 0.00055,
+   "marketCap": 7068493959,
+   "volume24h": 366306528,
+   "rank": 14
+  },
+  {
+   "id": "wrapped-bitcoin",
+   "symbol": "WBTC",
+   "name": "Wrapped Bitcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/7598/large/WBTCLOGO.png?1764496367",
+   "price": 46615,
+   "change24h": -1.81811,
+   "marketCap": 5476173441,
+   "volume24h": 157355787,
+   "rank": null
+  },
+  {
+   "id": "chainlink",
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+   "price": 7.06,
+   "change24h": -3.75417,
+   "marketCap": 5411813915,
+   "volume24h": 193603552,
+   "rank": 17
+  },
+  {
+   "id": "coinbase-wrapped-btc",
+   "symbol": "CBBTC",
+   "name": "Coinbase Wrapped BTC",
+   "image": "https://coin-images.coingecko.com/coins/images/40143/large/cbbtc.webp?1726136727",
+   "price": 46579,
+   "change24h": -1.87788,
+   "marketCap": 4973856672,
+   "volume24h": 365563442,
+   "rank": null
+  },
+  {
+   "id": "ethena-usde",
+   "symbol": "USDE",
+   "name": "Ethena USDe",
+   "image": "https://coin-images.coingecko.com/coins/images/33613/large/usde.png?1733810059",
+   "price": 0.999332,
+   "change24h": -0.01853,
+   "marketCap": 4627286806,
+   "volume24h": 46609814,
+   "rank": 19
+  },
+  {
+   "id": "global-dollar",
+   "symbol": "USDG",
+   "name": "Global Dollar",
+   "image": "https://coin-images.coingecko.com/coins/images/51281/large/GDN_USDG_Token_200x200.png?1730484111",
+   "price": 1.0,
+   "change24h": 0.00311,
+   "marketCap": 2514658042,
+   "volume24h": 283020331,
+   "rank": 30
+  },
+  {
+   "id": "paypal-usd",
+   "symbol": "PYUSD",
+   "name": "PayPal USD",
+   "image": "https://coin-images.coingecko.com/coins/images/31212/large/PYUSD_Token_Logo_2x.png?1765987788",
+   "price": 1.0,
+   "change24h": -0.01148,
+   "marketCap": 2469473627,
+   "volume24h": 145493768,
+   "rank": 31
+  },
+  {
+   "id": "hashnote-usyc",
+   "symbol": "USYC",
+   "name": "Circle USYC",
+   "image": "https://coin-images.coingecko.com/coins/images/51054/large/Hashnote_SDYC_200x200.png?1730370965",
+   "price": 1.15,
+   "change24h": 0.04062,
+   "marketCap": 2370987157,
+   "volume24h": 0.0,
+   "rank": 33
+  },
+  {
+   "id": "ondo-us-dollar-yield",
+   "symbol": "USDY",
+   "name": "Ondo US Dollar Yield",
+   "image": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
+   "price": 1.15,
+   "change24h": 0.02329,
+   "marketCap": 2364199617,
+   "volume24h": 3982259,
+   "rank": 34
+  },
+  {
+   "id": "usd1-wlfi",
+   "symbol": "USD1",
+   "name": "USD1",
+   "image": "https://coin-images.coingecko.com/coins/images/54977/large/USD1_1000x1000_transparent.png?1749297002",
+   "price": 0.998948,
+   "change24h": 0.00754,
+   "marketCap": 2084283373,
+   "volume24h": 496790618,
+   "rank": 38
+  },
+  {
+   "id": "blackrock-usd-institutional-digital-liquidity-fund",
+   "symbol": "BUIDL",
+   "name": "BlackRock USD Institutional Digital Liquidity Fund",
+   "image": "https://coin-images.coingecko.com/coins/images/36291/large/blackrock.png?1711013223",
+   "price": 1.0,
+   "change24h": 0.0,
+   "marketCap": 2084171504,
+   "volume24h": 0.0,
+   "rank": 39
+  },
+  {
+   "id": "pax-gold",
+   "symbol": "PAXG",
+   "name": "PAX Gold",
+   "image": "https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785",
+   "price": 3681.77,
+   "change24h": -1.42121,
+   "marketCap": 1609973115,
+   "volume24h": 89872875,
+   "rank": 47
+  },
+  {
+   "id": "open-usd",
+   "symbol": "OUSD",
+   "name": "Open USD",
+   "image": "https://coin-images.coingecko.com/coins/images/102174264/large/open_standard.png?1782864430",
+   "price": 0.999778,
+   "change24h": 0.04409,
+   "marketCap": 1508929243,
+   "volume24h": 4604786,
+   "rank": 49
+  },
+  {
+   "id": "aave",
+   "symbol": "AAVE",
+   "name": "Aave",
+   "image": "https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354",
+   "price": 88.74,
+   "change24h": -4.65565,
+   "marketCap": 1370816468,
+   "volume24h": 125836439,
+   "rank": 52
+  },
+  {
+   "id": "ethena",
+   "symbol": "ENA",
+   "name": "Ethena",
+   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
+   "price": 0.095409,
+   "change24h": -3.79498,
+   "marketCap": 1297653228,
+   "volume24h": 159980372,
+   "rank": 55
+  },
+  {
+   "id": "usdgo",
+   "symbol": "USDGO",
+   "name": "USDGO",
+   "image": "https://coin-images.coingecko.com/coins/images/102172077/large/USDGO_Primary_Icon.png?1789694084",
+   "price": 0.999893,
+   "change24h": -0.00864,
+   "marketCap": 1127333619,
+   "volume24h": 24568883,
+   "rank": 60
+  },
+  {
+   "id": "ethena-staked-usde",
+   "symbol": "SUSDE",
+   "name": "Ethena Staked USDe",
+   "image": "https://coin-images.coingecko.com/coins/images/33669/large/sUSDe-Symbol-Color.png?1716307680",
+   "price": 1.26,
+   "change24h": 0.02357,
+   "marketCap": 914055129,
+   "volume24h": 4470325,
+   "rank": null
+  }
+ ],
+ "gainers": [
+  {
+   "id": "grass",
+   "symbol": "GRASS",
+   "name": "Grass",
+   "image": "https://coin-images.coingecko.com/coins/images/40094/large/Grass.jpg?1725697048",
+   "price": 0.335634,
+   "change24h": 16.27242,
+   "marketCap": 246436183,
+   "volume24h": 25877144,
+   "rank": 125
+  },
+  {
+   "id": "onyc",
+   "symbol": "ONYC",
+   "name": "OnRe Tokenized Reinsurance",
+   "image": "https://coin-images.coingecko.com/coins/images/67072/large/3D_ONYC.png?1779524172",
+   "price": 1.17,
+   "change24h": 0.10909,
+   "marketCap": 250492220,
+   "volume24h": 3518611,
+   "rank": 123
+  },
+  {
+   "id": "usdtb",
+   "symbol": "USDTB",
+   "name": "USDtb",
+   "image": "https://coin-images.coingecko.com/coins/images/52804/large/76357aa8-4ef7-446c-bad3-a3f944eeec7a.jpeg?1758277468",
+   "price": 0.999734,
+   "change24h": 0.04991,
+   "marketCap": 320310108,
+   "volume24h": 2826492,
+   "rank": null
+  },
+  {
+   "id": "open-usd",
+   "symbol": "OUSD",
+   "name": "Open USD",
+   "image": "https://coin-images.coingecko.com/coins/images/102174264/large/open_standard.png?1782864430",
+   "price": 0.999778,
+   "change24h": 0.04409,
+   "marketCap": 1508929243,
+   "volume24h": 4604786,
+   "rank": 49
+  },
+  {
+   "id": "hashnote-usyc",
+   "symbol": "USYC",
+   "name": "Circle USYC",
+   "image": "https://coin-images.coingecko.com/coins/images/51054/large/Hashnote_SDYC_200x200.png?1730370965",
+   "price": 1.15,
+   "change24h": 0.04062,
+   "marketCap": 2370987157,
+   "volume24h": 0.0,
+   "rank": 33
+  },
+  {
+   "id": "syrupusdc",
+   "symbol": "SYRUPUSDC",
+   "name": "syrupUSDC",
+   "image": "https://coin-images.coingecko.com/coins/images/54658/large/syrupUSDC.png?1790836003",
+   "price": 1.2,
+   "change24h": 0.03445,
+   "marketCap": 608469755,
+   "volume24h": 2770379,
+   "rank": null
+  },
+  {
+   "id": "payfi-strategy-token-usdc",
+   "symbol": "PSTUSDC",
+   "name": "PayFi Strategy Token USDC",
+   "image": "https://coin-images.coingecko.com/coins/images/69283/large/psdtusdc.png?1758096245",
+   "price": 1.15,
+   "change24h": 0.02413,
+   "marketCap": 417211145,
+   "volume24h": 11522.64,
+   "rank": null
+  },
+  {
+   "id": "ethena-staked-usde",
+   "symbol": "SUSDE",
+   "name": "Ethena Staked USDe",
+   "image": "https://coin-images.coingecko.com/coins/images/33669/large/sUSDe-Symbol-Color.png?1716307680",
+   "price": 1.26,
+   "change24h": 0.02357,
+   "marketCap": 914055129,
+   "volume24h": 4470325,
+   "rank": null
+  }
+ ],
+ "losers": [
+  {
+   "id": "starknet",
+   "symbol": "STRK",
+   "name": "Starknet",
+   "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
+   "price": 0.04007382,
+   "change24h": -7.7386,
+   "marketCap": 317029350,
+   "volume24h": 162522159,
+   "rank": 111
+  },
+  {
+   "id": "pump-fun",
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "image": "https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376",
+   "price": 0.00231566,
+   "change24h": -6.46065,
+   "marketCap": 810151271,
+   "volume24h": 52472877,
+   "rank": 71
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "image": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+   "price": 0.189584,
+   "change24h": -5.99064,
+   "marketCap": 629798288,
+   "volume24h": 36488678,
+   "rank": 82
+  },
+  {
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "name": "Injective",
+   "image": "https://coin-images.coingecko.com/coins/images/12882/large/Other_200x200.png?1738782212",
+   "price": 4.89,
+   "change24h": -4.90074,
+   "marketCap": 489301796,
+   "volume24h": 54377147,
+   "rank": 94
+  },
+  {
+   "id": "aave",
+   "symbol": "AAVE",
+   "name": "Aave",
+   "image": "https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354",
+   "price": 88.74,
+   "change24h": -4.65565,
+   "marketCap": 1370816468,
+   "volume24h": 125836439,
+   "rank": 52
+  },
+  {
+   "id": "render-token",
+   "symbol": "RENDER",
+   "name": "Render",
+   "image": "https://coin-images.coingecko.com/coins/images/11636/large/rndr.png?1696511529",
+   "price": 1.049,
+   "change24h": -3.99233,
+   "marketCap": 584302295,
+   "volume24h": 18321465,
+   "rank": 86
+  },
+  {
+   "id": "ethena",
+   "symbol": "ENA",
+   "name": "Ethena",
+   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
+   "price": 0.095409,
+   "change24h": -3.79498,
+   "marketCap": 1297653228,
+   "volume24h": 159980372,
+   "rank": 55
+  },
+  {
+   "id": "chainlink",
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+   "price": 7.06,
+   "change24h": -3.75417,
+   "marketCap": 5411813915,
+   "volume24h": 193603552,
+   "rank": 17
+  }
+ ],
+ "trending": [
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "rank": 1,
+   "thumb": "https://coin-images.coingecko.com/coins/images/1/standard/bitcoin.png?1696501400"
+  },
+  {
+   "id": "bitway",
+   "name": "Bitway",
+   "symbol": "BTW",
+   "rank": 27,
+   "thumb": "https://coin-images.coingecko.com/coins/images/71205/standard/BTW_Token_200x200.png?1786291907"
+  },
+  {
+   "id": "zcash",
+   "name": "Zcash",
+   "symbol": "ZEC",
+   "rank": 11,
+   "thumb": "https://coin-images.coingecko.com/coins/images/486/standard/Brandmark-Yellow_%281%29.png?1785810558"
+  },
+  {
+   "id": "evaa-protocol",
+   "name": "EVAA Protocol",
+   "symbol": "EVAA",
+   "rank": 892,
+   "thumb": "https://coin-images.coingecko.com/coins/images/69601/standard/evaa.png?1759214696"
+  },
+  {
+   "id": "solana",
+   "name": "Solana",
+   "symbol": "SOL",
+   "rank": 7,
+   "thumb": "https://coin-images.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
+  },
+  {
+   "id": "predict-fun",
+   "name": "Predict.fun",
+   "symbol": "PREDICT",
+   "rank": 188,
+   "thumb": "https://coin-images.coingecko.com/coins/images/102179849/standard/predict_fun.png?1793241166"
+  },
+  {
+   "id": "pudgy-penguins",
+   "name": "Pudgy Penguins",
+   "symbol": "PENGU",
+   "rank": 144,
+   "thumb": "https://coin-images.coingecko.com/coins/images/52622/standard/PUDGY_PENGUINS_PENGU_PFP.png?1733809110"
+  },
+  {
+   "id": "apro",
+   "name": "Apro",
+   "symbol": "AT",
+   "rank": 388,
+   "thumb": "https://coin-images.coingecko.com/coins/images/70222/standard/apro.png?1761119633"
+  },
+  {
+   "id": "algorand",
+   "name": "Algorand",
+   "symbol": "ALGO",
+   "rank": 65,
+   "thumb": "https://coin-images.coingecko.com/coins/images/4380/standard/download.png?1696504978"
+  },
+  {
+   "id": "ripple",
+   "name": "XRP",
+   "symbol": "XRP",
+   "rank": 6,
+   "thumb": "https://coin-images.coingecko.com/coins/images/44/standard/xrp-symbol-white-128.png?1696501442"
+  }
+ ],
+ "breadth": {
+  "up": 20,
+  "down": 28,
+  "total": 50
+ }
+}
