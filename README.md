@@ -42,3 +42,9 @@ The API key lives only in `.env` (git-ignored, chmod 600) and is read from the
 environment by `build.py`. It is never printed, embedded in the page, or committed.
 
 Built by [@synzro-dev](https://superteam.fun/earn/t/synzro-dev) for Long Tail.
+
+## v2 features
+- **AI Daily Brief**: `build.py` generates a bilingual (中文/EN) analyst-style brief in `data.json` → `ai_brief`: sentiment score 0–100 (SOL momentum + ecosystem breadth + global backdrop + median alt move), 3 key points, mover interpretation, risk note. Rule/template-based on live numbers only.
+- **Mover alerts**: ecosystem tokens moving ±10% in 24h highlighted (`alerts`).
+- **Visuals**: light glassmorphism, gradient glows, SOL 7-day sparkline (`/coins/solana/market_chart`), per-token 7d sparklines (`sparkline=true`), breadth donut, count-up numbers, entrance animations.
+- **Share card**: one-click canvas-rendered PNG (SOL price, sentiment, top movers, date).
