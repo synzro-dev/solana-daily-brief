@@ -6,5 +6,13 @@
   "sentiment": 17,
   "moodZh": "恐慌避险",
   "headlineZh": "情绪 17 分 · 恐慌避险：SOL -4.62%，生态 14 涨 34 跌"
+ },
+ {
+  "date": "2026-12-12",
+  "solPrice": 57.53,
+  "solChange24h": -1.8039042351919787,
+  "sentiment": 40,
+  "moodZh": "偏空谨慎",
+  "headlineZh": "情绪 40 分 · 偏空谨慎：SOL -1.80%，生态 25 涨 23 跌"
  }
 ]
