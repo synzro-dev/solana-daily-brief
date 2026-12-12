@@ -116,18 +116,17 @@ footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-heigh
 <div class="card d1"><div class="label">SOL / USD · 7-day trend</div>
 <div class="solprice" id="sol">—</div><div class="solmeta" id="solc">—</div>
 <svg class="spark" id="solspark" preserveAspectRatio="none"></svg></div>
-<div class="card d2"><div class="label">AI Sentiment Score · 市场情绪</div>
+<div class="card d2"><div class="label">AI Sentiment Score</div>
 <div class="gauge"><div class="num" id="score">—</div><div><div class="mood" id="mood">—</div><div class="nm">0 = extreme fear · 100 = extreme greed</div></div></div>
 <div class="bar"><i id="barmark" style="left:50%"></i></div>
 <div class="nm" style="margin-top:14px" id="scorewhy">—</div></div>
 </section>
 
-<section class="card brief d3"><h2>AI Daily Brief · AI 每日解读
-<span class="langbtns"><button id="btnZh" class="on">中文</button><button id="btnEn">EN</button></span></h2>
+<section class="card brief d3"><h2>AI Daily Brief</h2>
 <div class="headline" id="headline">—</div><ul id="points"></ul>
 <div class="mover" id="mover"></div><div class="risk" id="risk"></div></section>
 
-<section class="card d4"><h2>⚡ Mover Alerts · 异动提醒 (±10% / 24h)</h2><div class="alerts" id="alerts"></div></section>
+<section class="card d4"><h2>⚡ Mover Alerts (±10% / 24h)</h2><div class="alerts" id="alerts"></div></section>
 
 <section class="stats">
 <div class="card d3"><div class="label">Total Crypto Market Cap</div><div class="value" id="mcap">—</div><div id="mcapc">—</div></div>
@@ -138,15 +137,15 @@ footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-heigh
 <div class="card d6"><div class="label">SOL Market Cap</div><div class="value" id="solmcap">—</div><div class="nm">ranked by CoinGecko</div></div>
 </section>
 
-<section class="card d4"><h2>Trending Coins · 全网热搜</h2><div class="chips" id="trending"></div></section>
+<section class="card d4"><h2>Trending Coins</h2><div class="chips" id="trending"></div></section>
 
-<section class="card d4"><h2>Ecosystem Heatmap · 生态热力图</h2><div class="heat" id="heat"></div>
+<section class="card d4"><h2>Ecosystem Heatmap</h2><div class="heat" id="heat"></div>
 <div class="nm" style="margin-top:10px">Tile size ∝ market cap · color = 24h change (green up / red down)</div></section>
 
-<section class="card d5"><h2>🔥 DEX Trending Pools · 链上热门池 <span class="dexbadge">CoinGecko Onchain API</span></h2><div id="pools"></div></section>
+<section class="card d5"><h2>🔥 DEX Trending Pools <span class="dexbadge">CoinGecko Onchain API</span></h2><div id="pools"></div></section>
 
-<section class="card d5"><h2>Solana Ecosystem — Top Tokens · 生态龙头</h2>
-<div class="toolbar"><input id="q" type="search" placeholder="🔍 Search token / 搜索代币…">
+<section class="card d5"><h2>Solana Ecosystem — Top Tokens</h2>
+<div class="toolbar"><input id="q" type="search" placeholder="🔍 Search token…">
 <select id="sort"><option value="mcap">Sort: Market Cap</option><option value="gainers">24h Gainers</option><option value="losers">24h Losers</option><option value="volume">Volume</option><option value="watch">★ Watchlist first</option></select>
 <span class="nm" id="watchInfo"></span></div>
 <div class="tokens" id="eco"></div></section>
@@ -156,12 +155,12 @@ footer{color:#8a96ab;font-size:13px;margin-top:24px;text-align:center;line-heigh
 <div class="card d6"><h2>Top Losers (24h)</h2><div id="losers"></div></div>
 </section>
 
-<section class="card d6 sharebar"><div><h2 style="margin-bottom:5px">Share Today's Brief · 分享今日简报</h2>
+<section class="card d6 sharebar"><div><h2 style="margin-bottom:5px">Share Today's Brief</h2>
 <div class="nm">One click renders a PNG card with SOL price, sentiment and top mover.</div></div>
 <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="sharebtn" id="share">⬇ Generate Share Card</button>
 <button class="iconbtn" id="shareX">𝕏 Share on X</button><button class="iconbtn" id="shareTg">✈ Telegram</button></span></section>
 
-<section class="card d6"><h2>Brief Archive · 历史简报</h2><div class="hist" id="hist"><span class="nm">Loading…</span></div></section>
+<section class="card d6"><h2>Brief Archive</h2><div class="hist" id="hist"><span class="nm">Loading…</span></div></section>
 
 <footer id="foot">Powered by CoinGecko API · Built for the Long Tail hackathon (CoinGecko × Superteam)</footer>
 </div>
@@ -182,17 +181,14 @@ function sparkSVG(pts,w,h,color,fill=true){
   +(fill?`<polygon points="${area}" fill="url(#${gid})"/>`:'')
   +`<polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`
   +`<circle cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1]}" r="4" fill="${color}"/>`;}
-let DATA=null,lang='zh';
+let DATA=null;
 function renderBrief(){
- const b=DATA.ai_brief,zh=lang==='zh';
- $('headline').textContent=zh?b.headlineZh:b.headlineEn;
- $('points').innerHTML=(zh?b.pointsZh:b.pointsEn).map(p=>`<li>${p}</li>`).join('');
- $('mover').textContent=(zh?'🔍 异动解读：':'🔍 Mover watch: ')+(zh?b.moverZh:b.moverEn);
- $('risk').textContent=zh?b.riskZh:b.riskEn;
- $('mood').textContent=zh?b.moodZh:b.moodEn;
- $('btnZh').classList.toggle('on',zh);$('btnEn').classList.toggle('on',!zh);}
-$('btnZh').onclick=()=>{lang='zh';renderBrief()};
-$('btnEn').onclick=()=>{lang='en';renderBrief()};
+ const b=DATA.ai_brief;
+ $('headline').textContent=b.headline;
+ $('points').innerHTML=b.points.map(p=>`<li>${p}</li>`).join('');
+ $('mover').textContent='🔍 Mover watch: '+b.mover;
+ $('risk').textContent=b.risk;
+ $('mood').textContent=b.mood;}
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
  countUp($('sol'),d.sol.price,v=>'$'+v.toFixed(2));
  $('solc').innerHTML=pct(d.sol.change24h)+' 24h &nbsp;·&nbsp; '+pct(d.sol.change7d)+' 7d &nbsp;·&nbsp; MCap '+fmt$(d.sol.marketCap);
@@ -206,7 +202,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
  $('scorewhy').textContent=`Breadth ${d.breadth.up}/${d.breadth.total} up · SOL ${d.sol.change24h>=0?'+':''}${d.sol.change24h.toFixed(2)}% 24h · ${b.alertCount} mover alert(s)`;
  renderBrief();
  $('alerts').innerHTML=d.alerts.length?d.alerts.map((c,i)=>`<div class="alert ${c.change24h>=0?'hot':'cold'}" style="animation-delay:${i*0.09}s"><img src="${c.image}" alt=""><div class="sym">${c.symbol}</div><div class="big">${c.change24h>=0?'+':''}${c.change24h.toFixed(1)}%</div><div>${c.name} · ${fmt$(c.price)} · Vol ${fmt$(c.volume24h)}</div></div>`).join('')
-  :'<div class="noalert">No ±10% moves in the ecosystem right now — calm tape. 今日无异动。</div>';
+  :'<div class="noalert">No ±10% moves in the ecosystem right now — calm tape.</div>';
  countUp($('mcap'),d.global.totalMarketCap,v=>fmt$(v));
  $('mcapc').innerHTML=pct(d.global.mcapChange24h)+' (24h)';
  countUp($('btcd'),d.global.btcDominance,v=>v.toFixed(1)+'%');
@@ -257,9 +253,9 @@ function renderPools(){
 fetch('history.json').then(r=>r.json()).then(hist=>{
  $('hist').innerHTML=[...hist].reverse().map(x=>`<div class="h"><div class="nm">${x.date}</div>
  <div style="font-size:21px;font-weight:850;margin:4px 0">SOL $${(+x.solPrice).toFixed(2)}</div>
- <div>${pct(x.solChange24h)} 24h</div><div class="nm" style="margin-top:5px">情绪 ${x.sentiment}/100 · ${x.moodZh}</div></div>`).join('')
+ <div>${pct(x.solChange24h)} 24h</div><div class="nm" style="margin-top:5px">Sentiment ${x.sentiment}/100 · ${x.mood}</div></div>`).join('')
  ||'<span class="nm">Archive builds up daily.</span>';}).catch(()=>{$('hist').innerHTML='<span class="nm">Archive builds up daily.</span>'});
-function shareText(){const b=DATA.ai_brief;return `Solana Daily Brief: SOL $${DATA.sol.price.toFixed(2)} (${DATA.sol.change24h>=0?'+':''}${DATA.sol.change24h.toFixed(2)}% 24h), AI sentiment ${b.sentimentScore}/100 (${b.moodEn}). Ecosystem ${DATA.breadth.up} up / ${DATA.breadth.down} down. Data: CoinGecko API.`;}
+function shareText(){const b=DATA.ai_brief;return `Solana Daily Brief: SOL $${DATA.sol.price.toFixed(2)} (${DATA.sol.change24h>=0?'+':''}${DATA.sol.change24h.toFixed(2)}% 24h), AI sentiment ${b.sentimentScore}/100 (${b.mood}). Ecosystem ${DATA.breadth.up} up / ${DATA.breadth.down} down. Data: CoinGecko API.`;}
 $('shareX').onclick=()=>{if(DATA)window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(location.href),'_blank')};
 $('shareTg').onclick=()=>{if(DATA)window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(shareText()),'_blank')};
 const themeBtn=$('themeBtn');
@@ -278,7 +274,7 @@ $('share').onclick=()=>{
  x.fillStyle='#16233f';x.font='850 64px -apple-system,"PingFang SC",sans-serif';
  x.fillText('Solana Daily Brief',70,130);
  x.font='500 34px -apple-system,"PingFang SC",sans-serif';x.fillStyle='#5a6a86';
- x.fillText(new Date(d.generatedAt).toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})+' · AI 每日简报',70,188);
+ x.fillText(new Date(d.generatedAt).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',weekday:'long'})+' · AI Daily Brief',70,188);
  card(240,330);
  x.fillStyle='#7a879e';x.font='700 30px sans-serif';x.fillText('SOL / USD',110,312);
  x.fillStyle='#16233f';x.font='850 118px sans-serif';x.fillText('$'+d.sol.price.toFixed(2),106,432);
@@ -287,18 +283,18 @@ $('share').onclick=()=>{
  x.fillStyle=d.sol.change7d>=0?'#0a9d58':'#d93025';
  x.fillText((d.sol.change7d>=0?'▲ +':'▼ ')+d.sol.change7d.toFixed(2)+'%  7d',520,508);
  card(610,300);
- x.fillStyle='#7a879e';x.font='700 30px sans-serif';x.fillText('AI SENTIMENT · 市场情绪',110,682);
+ x.fillStyle='#7a879e';x.font='700 30px sans-serif';x.fillText('AI SENTIMENT',110,682);
  x.font='850 110px sans-serif';x.fillStyle=b.sentimentScore>=55?'#0a9d58':b.sentimentScore>=40?'#e8890c':'#d93025';
  x.fillText(b.sentimentScore+'',106,800);
  x.font='800 46px -apple-system,"PingFang SC",sans-serif';x.fillStyle='#16233f';
- x.fillText(b.moodZh+' · '+b.moodEn,330,792);
+ x.fillText(b.mood,330,792);
  const bar=x.createLinearGradient(110,0,970,0);bar.addColorStop(0,'#d93025');bar.addColorStop(.45,'#f5a623');bar.addColorStop(1,'#14c38e');
  x.fillStyle=bar;x.beginPath();x.roundRect(110,838,860,22,11);x.fill();
  x.fillStyle='#fff';x.strokeStyle='#16233f';x.lineWidth=7;x.beginPath();
  x.arc(110+860*b.sentimentScore/100,849,24,0,7);x.fill();x.stroke();
  card(950,250);
  const g=d.gainers[0],l=d.losers[0];
- x.fillStyle='#7a879e';x.font='700 30px sans-serif';x.fillText('TOP MOVERS · 今日涨跌榜首',110,1022);
+ x.fillStyle='#7a879e';x.font='700 30px sans-serif';x.fillText('TOP MOVERS',110,1022);
  x.font='800 50px sans-serif';x.fillStyle='#0a9d58';
  x.fillText('▲ '+g.symbol+'  +'+g.change24h.toFixed(1)+'%',110,1102);
  x.fillStyle='#d93025';x.fillText('▼ '+l.symbol+'  '+l.change24h.toFixed(1)+'%',110,1172);

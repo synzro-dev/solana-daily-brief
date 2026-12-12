@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch live CoinGecko data, generate an AI-style bilingual daily brief,
+"""Fetch live CoinGecko data, generate an AI-style daily brief,
 and write data.json for the static site.
 Key is read from .env (COINGECKO_API_KEY) or the environment; never printed."""
 import json, os, sys, urllib.request, datetime, statistics
@@ -40,7 +40,7 @@ def fmt_usd(v):
     return f"${v:,.2f}"
 
 def ai_brief(sol, glob, coins, movers, breadth, trending, sol_7d_pct):
-    """Rule+template analyst brief, bilingual, from real numbers only."""
+    """Rule+template analyst brief, English, from real numbers only."""
     ch = sol["change24h"] or 0
     gm = glob["mcapChange24h"] or 0
     up, down, total = breadth["up"], breadth["down"], max(breadth["total"], 1)
@@ -55,75 +55,49 @@ def ai_brief(sol, glob, coins, movers, breadth, trending, sol_7d_pct):
     # Sentiment 0-100: SOL momentum + breadth + global backdrop + median alt move
     score = 50 + ch * 3.2 + (breadth_ratio - 0.5) * 44 + gm * 1.6 + median_ch * 1.2
     score = max(2, min(98, round(score)))
-    if score >= 75: mood_zh, mood_en = "强势贪婪", "Risk-on / Greedy"
-    elif score >= 60: mood_zh, mood_en = "偏多乐观", "Cautiously bullish"
-    elif score >= 45: mood_zh, mood_en = "中性震荡", "Neutral / range-bound"
-    elif score >= 30: mood_zh, mood_en = "偏空谨慎", "Cautiously bearish"
-    else: mood_zh, mood_en = "恐慌避险", "Risk-off / Fearful"
+    if score >= 75: mood = "Risk-on / Greedy"
+    elif score >= 60: mood = "Cautiously bullish"
+    elif score >= 45: mood = "Neutral / range-bound"
+    elif score >= 30: mood = "Cautiously bearish"
+    else: mood = "Risk-off / Fearful"
 
-    sol_dir_zh = "领涨" if ch > 1 else "小幅走高" if ch > 0 else "承压回落" if ch < -1 else "窄幅整理"
-    sol_dir_en = "leading the tape higher" if ch > 1 else "edging higher" if ch > 0 else "under pressure" if ch < -1 else "consolidating"
+    sol_dir = "leading the tape higher" if ch > 1 else "edging higher" if ch > 0 else "under pressure" if ch < -1 else "consolidating"
     vs_global = ch - gm
-    rel_zh = (f"跑赢大盘 {vs_global:+.2f} 个百分点，相对强势" if vs_global > 0.5 else
-              f"跑输大盘 {abs(vs_global):.2f} 个百分点，资金更偏向防御" if vs_global < -0.5 else
-              "与大盘基本同步")
-    rel_en = (f"outperforming the broader market by {vs_global:+.2f}pp — relative strength" if vs_global > 0.5 else
-              f"lagging the broader market by {abs(vs_global):.2f}pp — capital is defensive" if vs_global < -0.5 else
-              "moving in line with the broader market")
-    breadth_zh = ("上涨家数占优，赚钱效应扩散" if breadth_ratio > 0.55 else
-                  "下跌家数占优，生态内部偏弱" if breadth_ratio < 0.45 else "涨跌家数接近，结构性行情")
-    breadth_en = ("advancers dominate — gains are broadening" if breadth_ratio > 0.55 else
-                  "decliners dominate — internals are weak" if breadth_ratio < 0.45 else
-                  "advancers and decliners are balanced — a stock-picker's tape")
+    rel = (f"outperforming the broader market by {vs_global:+.2f}pp — relative strength" if vs_global > 0.5 else
+           f"lagging the broader market by {abs(vs_global):.2f}pp — capital is defensive" if vs_global < -0.5 else
+           "moving in line with the broader market")
+    breadth_note = ("advancers dominate — gains are broadening" if breadth_ratio > 0.55 else
+                    "decliners dominate — internals are weak" if breadth_ratio < 0.45 else
+                    "advancers and decliners are balanced — a stock-picker's tape")
+    trend_syms = ", ".join(t["symbol"] for t in trending[:3])
 
-    trend_syms = "、".join(t["symbol"] for t in trending[:3])
-    trend_syms_en = ", ".join(t["symbol"] for t in trending[:3])
-
-    points_zh = [
-        f"SOL 现报 {fmt_usd(sol['price'])}，24 小时 {fmt_pct(ch)}、7 天 {fmt_pct(sol_7d_pct)}，{sol_dir_zh}，{rel_zh}。",
-        f"Solana 生态 Top 50 中 {up} 涨 {down} 跌（中位数 {fmt_pct(median_ch)}），{breadth_zh}；生态 24 小时成交额约 {fmt_usd(eco_vol)}。",
-        (f"异动方面，{top_g['symbol']} 以 {fmt_pct(top_g['change24h'])} 领涨、{top_l['symbol']} 以 {fmt_pct(top_l['change24h'])} 领跌"
-         f"{'，共 ' + str(len(alerts)) + ' 个代币单日波动超过 ±10%' if alerts else '，暂无单日波动超 ±10% 的代币'}；全网热搜靠前的是 {trend_syms}。"),
-    ]
-    points_en = [
-        f"SOL trades at {fmt_usd(sol['price'])}, {fmt_pct(ch)} in 24h and {fmt_pct(sol_7d_pct)} over 7 days — {sol_dir_en}, {rel_en}.",
-        f"Across the top 50 Solana-ecosystem tokens, {up} advanced and {down} declined (median {fmt_pct(median_ch)}); {breadth_en}. Ecosystem 24h volume is about {fmt_usd(eco_vol)}.",
+    points = [
+        f"SOL trades at {fmt_usd(sol['price'])}, {fmt_pct(ch)} in 24h and {fmt_pct(sol_7d_pct)} over 7 days — {sol_dir}, {rel}.",
+        f"Across the top 50 Solana-ecosystem tokens, {up} advanced and {down} declined (median {fmt_pct(median_ch)}); {breadth_note}. Ecosystem 24h volume is about {fmt_usd(eco_vol)}.",
         (f"{top_g['symbol']} leads gainers at {fmt_pct(top_g['change24h'])} while {top_l['symbol']} lags at {fmt_pct(top_l['change24h'])}"
          f"{'; ' + str(len(alerts)) + ' tokens moved more than ±10% today' if alerts else '; no token moved more than ±10% today'}. "
-         f"Trending searches are led by {trend_syms_en}."),
+         f"Trending searches are led by {trend_syms}."),
     ]
 
     if alerts:
         a = max(alerts, key=lambda c: abs(c["change24h"]))
-        move_zh = (f"今日最值得盯的是 {a['symbol']}（{a['name']}），24 小时 {fmt_pct(a['change24h'])}、成交额 {fmt_usd(a['volume24h'] or 0)}。"
-                   + ("放量急涨后追高风险陡增，常见剧本是冲高回落洗盘。" if a["change24h"] > 0
-                      else "急跌往往伴随杠杆清算，抄底前先等抛压衰竭、价格企稳。"))
-        move_en = (f"The standout mover is {a['symbol']} ({a['name']}), {fmt_pct(a['change24h'])} in 24h on {fmt_usd(a['volume24h'] or 0)} volume. "
-                   + ("Chasing vertical moves is where most losses happen — expect a shakeout." if a["change24h"] > 0
-                      else "Sharp drops usually involve liquidations; wait for selling to exhaust before catching the knife."))
+        mover = (f"The standout mover is {a['symbol']} ({a['name']}), {fmt_pct(a['change24h'])} in 24h on {fmt_usd(a['volume24h'] or 0)} volume. "
+                 + ("Chasing vertical moves is where most losses happen — expect a shakeout." if a["change24h"] > 0
+                    else "Sharp drops usually involve liquidations; wait for selling to exhaust before catching the knife."))
     else:
-        move_zh = "今日生态内没有 ±10% 级别的异动，行情以跟随大盘为主，适合观察谁先放量突破。"
-        move_en = "No ±10% moves inside the ecosystem today — the tape is following the broader market; watch for the first volume breakout."
+        mover = "No ±10% moves inside the ecosystem today — the tape is following the broader market; watch for the first volume breakout."
 
-    risk_zh = (f"风险提示：BTC 市占率 {glob['btcDominance']:.1f}%，"
-               + ("资金仍向 BTC 集中，山寨币弹性受限；" if glob["btcDominance"] > 52 else "资金有向山寨扩散的迹象，但持续性待验证；")
-               + f"加密总市值 24 小时 {fmt_pct(gm)}。情绪分 {score}/100（{mood_zh}），"
-               + ("高位追涨需严格止损。" if score >= 70 else "低位恐慌时分批而非一把梭。" if score <= 30 else "仓位宜中性，等方向确认再加码。")
-               + "本简报由数据规则自动生成，不构成投资建议。")
-    risk_en = (f"Risk note: BTC dominance is {glob['btcDominance']:.1f}% — "
-               + ("capital is still concentrated in BTC, capping altcoin beta; " if glob["btcDominance"] > 52 else "capital shows early signs of rotating into alts, durability unproven; ")
-               + f"total crypto market cap is {fmt_pct(gm)} in 24h. Sentiment scores {score}/100 ({mood_en}); "
-               + ("tighten stops if chasing strength." if score >= 70 else "scale in gradually rather than all at once in fear." if score <= 30 else "keep sizing neutral until direction confirms.")
-               + " Auto-generated from market data; not financial advice.")
+    risk = (f"Risk note: BTC dominance is {glob['btcDominance']:.1f}% — "
+            + ("capital is still concentrated in BTC, capping altcoin beta; " if glob["btcDominance"] > 52 else "capital shows early signs of rotating into alts, durability unproven; ")
+            + f"total crypto market cap is {fmt_pct(gm)} in 24h. Sentiment scores {score}/100 ({mood}); "
+            + ("tighten stops if chasing strength." if score >= 70 else "scale in gradually rather than all at once in fear." if score <= 30 else "keep sizing neutral until direction confirms.")
+            + " Auto-generated from market data; not financial advice.")
 
-    headline_zh = f"情绪 {score} 分 · {mood_zh}：SOL {fmt_pct(ch)}，生态 {up} 涨 {down} 跌"
-    headline_en = f"Sentiment {score}/100 · {mood_en}: SOL {fmt_pct(ch)}, ecosystem {up} up / {down} down"
+    headline = f"Sentiment {score}/100 · {mood}: SOL {fmt_pct(ch)}, ecosystem {up} up / {down} down"
     return {
-        "sentimentScore": score, "moodZh": mood_zh, "moodEn": mood_en,
-        "headlineZh": headline_zh, "headlineEn": headline_en,
-        "pointsZh": points_zh, "pointsEn": points_en,
-        "moverZh": move_zh, "moverEn": move_en,
-        "riskZh": risk_zh, "riskEn": risk_en,
+        "sentimentScore": score, "mood": mood,
+        "headline": headline, "points": points,
+        "mover": mover, "risk": risk,
         "alertCount": len(alerts),
     }
 
@@ -207,8 +181,8 @@ def main():
     hist.append({"date": day, "solPrice": sol_obj["price"],
                  "solChange24h": sol_obj["change24h"],
                  "sentiment": data["ai_brief"]["sentimentScore"],
-                 "moodZh": data["ai_brief"]["moodZh"],
-                 "headlineZh": data["ai_brief"]["headlineZh"]})
+                 "mood": data["ai_brief"]["mood"],
+                 "headline": data["ai_brief"]["headline"]})
     hist = sorted(hist, key=lambda h: h["date"])[-30:]
     with open(hist_path, "w") as f:
         json.dump(hist, f, ensure_ascii=False, indent=1)
