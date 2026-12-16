@@ -30,5 +30,13 @@
   "sentiment": 18,
   "mood": "Risk-off / Fearful",
   "headline": "Sentiment 18/100 · Risk-off / Fearful: SOL -3.26%, ecosystem 12 up / 36 down"
+ },
+ {
+  "date": "2026-12-16",
+  "solPrice": 54.97,
+  "solChange24h": -1.4686561254138297,
+  "sentiment": 35,
+  "mood": "Cautiously bearish",
+  "headline": "Sentiment 35/100 · Cautiously bearish: SOL -1.47%, ecosystem 22 up / 26 down"
  }
 ]
