@@ -110,5 +110,13 @@
   "sentiment": 80,
   "mood": "Risk-on / Greedy",
   "headline": "Sentiment 80/100 · Risk-on / Greedy: SOL +3.71%, ecosystem 43 up / 5 down"
+ },
+ {
+  "date": "2026-12-26",
+  "solPrice": 61.3,
+  "solChange24h": 0.02375418880348747,
+  "sentiment": 53,
+  "mood": "Neutral / range-bound",
+  "headline": "Sentiment 53/100 · Neutral / range-bound: SOL +0.02%, ecosystem 31 up / 13 down"
  }
 ]
