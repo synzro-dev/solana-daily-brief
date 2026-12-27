@@ -118,5 +118,13 @@
   "sentiment": 53,
   "mood": "Neutral / range-bound",
   "headline": "Sentiment 53/100 · Neutral / range-bound: SOL +0.02%, ecosystem 31 up / 13 down"
+ },
+ {
+  "date": "2026-12-27",
+  "solPrice": 59.97,
+  "solChange24h": -2.2087421438622035,
+  "sentiment": 21,
+  "mood": "Risk-off / Fearful",
+  "headline": "Sentiment 21/100 · Risk-off / Fearful: SOL -2.21%, ecosystem 11 up / 33 down"
  }
 ]
