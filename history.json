@@ -142,5 +142,13 @@
   "sentiment": 34,
   "mood": "Cautiously bearish",
   "headline": "Sentiment 34/100 · Cautiously bearish: SOL -0.34%, ecosystem 12 up / 35 down"
+ },
+ {
+  "date": "2026-12-30",
+  "solPrice": 59.45,
+  "solChange24h": -0.7736342620585154,
+  "sentiment": 35,
+  "mood": "Cautiously bearish",
+  "headline": "Sentiment 35/100 · Cautiously bearish: SOL -0.77%, ecosystem 19 up / 29 down"
  }
 ]
